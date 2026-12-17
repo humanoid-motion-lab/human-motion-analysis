@@ -1,0 +1,17 @@
+[[stages]]
+id = "H01"
+status = "READY"
+after = []
+outputs = ["source_review.md", "data_inventory.csv"]
+
+[[stages]]
+id = "H02"
+status = "NOT_STARTED"
+after = ["H01"]
+outputs = ["label_mapping.csv", "label_review.md"]
+
+[[stages]]
+id = "H03"
+status = "NOT_STARTED"
+after = ["H02"]
+outputs = ["human_manifest.csv", "segments.parquet", "handoff.md"]
