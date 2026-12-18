@@ -10,6 +10,15 @@ status = "BLOCKED"
 after = ["H01"]
 outputs = ["validation_report.md"]
 
+[stages.input]
+source_id = "RoboMoCap"
+repository = "BitRobot/robomocap"
+revision = "9f8bd3fef17c236fd6521e47dd7ba909d76bbe9d"
+catalog_sha256 = "2eea749bc06d9d964dd4638665435b63835e2e5b25a1ddbfee183cf5a1f65b20"
+session = "actions/locomanipulation/LM01/session_001"
+files = ["meta.json", "annotations.json", "motions/skeleton.npz"]
+expected_skeleton_sha256 = "8de54ec332b18973bf406b64d822672c9fd4114aed4781a0ba114cc4fcb28cdf"
+
 [[stages]]
 id = "H02"
 status = "NOT_STARTED"

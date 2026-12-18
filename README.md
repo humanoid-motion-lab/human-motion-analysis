@@ -7,21 +7,17 @@
 | 단계 | 상태 | 결과 및 다음 작업 |
 | --- | --- | --- |
 | H01 출처·접근성 조사 | 문서 조사 완료 | [조사 보고서](reports/source_review.md)와 [데이터 목록](reports/data_inventory.csv)을 [PR #2](https://github.com/humanoid-motion-lab/human-motion-analysis/pull/2)로 병합했습니다. |
-| H01-1 실제 데이터 검증 | **BLOCKED** | [Issue #4](https://github.com/humanoid-motion-lab/human-motion-analysis/issues/4)에서 공개 데이터 표본과 검증 범위를 확정합니다. 저장 환경은 팀원별 개인 WSL2입니다. |
+| H01-1 실제 데이터 검증 | **BLOCKED** | [Issue #4](https://github.com/humanoid-motion-lab/human-motion-analysis/issues/4)에서 RoboMoCap LM01 실파일 검증을 추적합니다. 저장 환경은 팀원별 개인 WSL2입니다. |
 | H02 라벨 정규화 | 미착수 | H01-1 검증 이후 별도 Issue에서 원본 라벨을 승인된 공통 행동 ID에 대응합니다. |
 | H03 구간 추출 | 미착수 | H02 이후 별도 Issue에서 원본 시간축 기준으로 구간을 추출하고 매니페스트를 검증합니다. |
 
-## H01 조사 결과
+## 주 데이터셋 · RoboMoCap
 
-[공개 데이터 검토 결과](reports/source_review.md)에 따라 이동과 물체 조작을 나눠 검증합니다. 세 자료 모두 CC BY 4.0이며 공개 파일 목록과 설명을 확인했습니다. 실제 동작 파일은 아직 검증하지 않았습니다.
+[BitRobot RoboMoCap](https://huggingface.co/datasets/BitRobot/robomocap)의 **LM01**을 사용합니다. 바닥에서 물건을 집고 방을 가로질러 운반한 뒤 허리 높이 선반에 놓는 과제입니다. [공식 카탈로그](https://huggingface.co/datasets/BitRobot/robomocap/blob/9f8bd3fef17c236fd6521e47dd7ba909d76bbe9d/metadata/primitives.json)에는 40개 세션이 등록돼 있습니다.
 
-| 대상 | 자료 | 검증할 내용 |
-| --- | --- | --- |
-| 이동 | [100STYLE](https://zenodo.org/records/8127870) | 60 Hz BVH의 보행·대기 코드와 유효 프레임 범위 |
-| 상자 들기·운반 | [HOLD](https://github.com/rai-opensource/hold) | 120 Hz 전신 BVH에서 원래 크기 실측 동작과 변환본 구분 |
-| 집기·놓기 | [DASIG](https://zenodo.org/records/14975431) | 관성 센서 신호로 확인 가능한 작업 단계와 한계 |
+첫 검증 대상은 [session_001](https://huggingface.co/datasets/BitRobot/robomocap/tree/9f8bd3fef17c236fd6521e47dd7ba909d76bbe9d/actions/locomanipulation/LM01/session_001)의 메타데이터, 주석, 전신 관절 파일입니다. [등록부](configs/registry.toml)에 배포 SHA와 파일 목록을 고정했습니다. 아직 실파일이 없어 구간 경계·물체 접촉·배치 성공 여부는 미확인입니다.
 
-한 시행에서 집기부터 놓기까지 이어지는지, 물체 접촉 시점이 제공되는지는 미확인입니다. AMASS/BABEL과 GRAB은 개별 이용 조건을 확인한 뒤 검토할 후보로 유지합니다.
+100STYLE·HOLD·DASIG는 비교용 후보입니다. [출처 및 이용 조건](reports/source_review.md)을 확인하고 원본은 각자 WSL2의 저장소 외부에 보관합니다.
 
 ## 시작하기
 
@@ -41,7 +37,13 @@ uv run --locked ruff check .
 uv run --locked pytest
 ```
 
-위 명령은 저장소의 등록부와 데이터 목록을 검사합니다. 실제 모션과 라벨의 연결 검증은 별도로 진행합니다.
+인터넷 연결이 있으면 다음 명령으로 공개 카탈로그와 세션 파일 목록만 대조할 수 있습니다. 원본 세션을 내려받지 않습니다.
+
+```bash
+uv run --locked python src/human_motion_analysis/catalog.py
+```
+
+기본 pytest 검사는 저장소의 등록부와 데이터 목록을 검사합니다. 실제 모션과 라벨의 연결 검증은 별도로 진행합니다.
 
 [작업 가이드](docs/WORKFLOW.md) · [분석 등록부](configs/registry.toml) · [초기 환경 설정용 프롬프트](docs/START_PROMPT.md)
 
