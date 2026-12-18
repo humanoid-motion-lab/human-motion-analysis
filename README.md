@@ -7,8 +7,8 @@
 | 단계 | 상태 | 결과 및 다음 작업 |
 | --- | --- | --- |
 | H01 출처·접근성 조사 | 문서 조사 완료 | [조사 보고서](reports/source_review.md)와 [데이터 목록](reports/data_inventory.csv)을 [PR #2](https://github.com/humanoid-motion-lab/human-motion-analysis/pull/2)로 병합했습니다. |
-| H01 실제 데이터 검증 | **BLOCKED** | [Issue #1](https://github.com/humanoid-motion-lab/human-motion-analysis/issues/1)에서 이용 권한과 저장 경로를 확인합니다. |
-| H02 라벨 정규화 | 미착수 | H01 이후 별도 Issue에서 원본 라벨을 승인된 공통 행동 ID에 대응합니다. |
+| H01-1 실제 데이터 검증 | **BLOCKED** | [Issue #4](https://github.com/humanoid-motion-lab/human-motion-analysis/issues/4)에서 파일별 이용 권한, 검증 범위와 외부 저장 경로를 확인합니다. |
+| H02 라벨 정규화 | 미착수 | H01-1 검증 이후 별도 Issue에서 원본 라벨을 승인된 공통 행동 ID에 대응합니다. |
 | H03 구간 추출 | 미착수 | H02 이후 별도 Issue에서 원본 시간축 기준으로 구간을 추출하고 매니페스트를 검증합니다. |
 
 ## H01 조사 결과
