@@ -33,8 +33,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true", help="Only list URLs and destinations")
     args = parser.parse_args()
-    stages = tomllib.loads((ROOT / "configs/registry.toml").read_text())["stages"]
-    spec = next(s["input"] for s in stages if s["id"] == "H01-1")
+    spec = tomllib.loads((ROOT / "configs/sources.toml").read_text())["RoboMoCap"]
     rev, session = spec["revision"], spec["session"]
     if set(spec["files"]) != FILES or spec["repository"] != "BitRobot/robomocap":
         raise ValueError("Unexpected sample configuration")

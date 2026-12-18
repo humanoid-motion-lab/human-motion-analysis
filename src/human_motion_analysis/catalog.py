@@ -13,9 +13,8 @@ def read(url):
 
 
 def main():
-    registry = Path(__file__).resolve().parents[2] / "configs/registry.toml"
-    stages = tomllib.loads(registry.read_text(encoding="utf-8"))["stages"]
-    spec = next(stage["input"] for stage in stages if stage["id"] == "H01-1")
+    registry = Path(__file__).resolve().parents[2] / "configs/sources.toml"
+    spec = tomllib.loads(registry.read_text(encoding="utf-8"))["RoboMoCap"]
     repo, rev = spec["repository"], spec["revision"]
     session = spec["session"]
     _, family, code, _ = session.split("/")

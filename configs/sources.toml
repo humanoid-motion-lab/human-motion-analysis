@@ -1,0 +1,22 @@
+[RoboMoCap]
+source_id = "RoboMoCap"
+repository = "BitRobot/robomocap"
+revision = "9f8bd3fef17c236fd6521e47dd7ba909d76bbe9d"
+catalog_sha256 = "2eea749bc06d9d964dd4638665435b63835e2e5b25a1ddbfee183cf5a1f65b20"
+session = "actions/locomanipulation/LM01/session_001"
+files = ["meta.json", "annotations.json", "motions/skeleton.npz"]
+expected_skeleton_sha256 = "8de54ec332b18973bf406b64d822672c9fd4114aed4781a0ba114cc4fcb28cdf"
+
+[RoboMoCap.git_blob_ids]
+"meta.json" = "44d7c9d5014c34941dc80b138204ccc373b91e65"
+"annotations.json" = "38746fd27dd929041713b47d7fbfac98de4100a2"
+
+[MOSAIC]
+source_id = "MOSAIC"
+repository = "BAAI-Humanoid/MOSAIC_Dataset"
+revision = "55aa4c537fe1b9d0f5cdeb915f87c01ba46cfded"
+session = "human/optical_mocap"
+files = ["DA10_stageii.npz", "DA11_stageii.npz"]
+prompt = "motion_prompt/Motion_Prompt_Daily_Activities.pdf"
+prompt_sha256 = "56397f6bf03560f79e3a62805da6f4786e69f7d532fb5575115203ca7a7ec218"
+g1_reference = "G1/optical_mocap"
