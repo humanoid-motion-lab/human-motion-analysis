@@ -6,20 +6,28 @@
 
 | 단계 | 상태 | 결과 및 다음 작업 |
 | --- | --- | --- |
-| H01 출처·접근성 조사 | 문서 조사 완료 | [조사 보고서](reports/source_review.md)와 [데이터 목록](reports/data_inventory.csv)을 [PR #2](https://github.com/humanoid-motion-lab/human-motion-analysis/pull/2)로 병합했습니다. |
-| H01-1 실제 데이터 검증 | **BLOCKED** | [Issue #4](https://github.com/humanoid-motion-lab/human-motion-analysis/issues/4)에서 파일별 이용 권한, 검증 범위와 외부 저장 경로를 확인합니다. |
+| H01 출처·접근성 조사 | 문서 조사 완료 | [조사 보고서](reports/source_review.md)와 [데이터 목록](reports/data_inventory.csv)을 확인하세요. |
+| H01-1 실제 데이터 검증 | **BLOCKED** | [Issue #4](https://github.com/humanoid-motion-lab/human-motion-analysis/issues/4)에서 RoboMoCap LM01 실파일 검증을 추적합니다. 저장 환경은 팀원별 개인 WSL2입니다. |
 | H02 라벨 정규화 | 미착수 | H01-1 검증 이후 별도 Issue에서 원본 라벨을 승인된 공통 행동 ID에 대응합니다. |
 | H03 구간 추출 | 미착수 | H02 이후 별도 Issue에서 원본 시간축 기준으로 구간을 추출하고 매니페스트를 검증합니다. |
 
-## H01 조사 결과
+## 주 데이터셋 · RoboMoCap
 
-첫 검증 후보는 **AMASS의 BMLmovi 모션과 BABEL 행동 주석**입니다. 두 사이트의 로그인과 목록·형식은 확인했습니다. 원본은 아직 내려받지 않아 실제 파일 연결률과 시간 오차는 확인하지 못했습니다.
+[BitRobot RoboMoCap](https://huggingface.co/datasets/BitRobot/robomocap)의 **LM01**을 사용합니다. 바닥에서 물건을 집고 방을 가로질러 운반한 뒤 허리 높이 선반에 놓는 과제입니다. [공식 카탈로그](https://huggingface.co/datasets/BitRobot/robomocap/blob/9f8bd3fef17c236fd6521e47dd7ba909d76bbe9d/metadata/primitives.json)에는 40개 세션이 등록돼 있습니다.
 
-- **AMASS**에서 BMLmovi 모션 1,864개와 SMPL+H 및 SMPL-X 모델을 제공합니다. BABEL과 호환되는 배포본은 확인이 필요합니다.
-- **BABEL**의 `feat_p`는 AMASS 모션 파일의 상대 경로입니다. 시퀀스 전체 설명과 구간별 주석을 구분하고, 구간의 시작·종료 시간은 초 단위로 읽습니다.
-- **GRAB**은 물체 자세와 신체 접촉 정보가 필요한 경우를 위한 추가 후보입니다.
+첫 검증 대상은 [session_001](https://huggingface.co/datasets/BitRobot/robomocap/tree/9f8bd3fef17c236fd6521e47dd7ba909d76bbe9d/actions/locomanipulation/LM01/session_001)의 메타데이터, 주석, 전신 관절 파일입니다. [등록부](configs/registry.toml)에 배포 SHA와 파일 목록을 고정했습니다. 아직 실파일이 없어 구간 경계·물체 접촉·배치 성공 여부는 미확인입니다.
 
-팀원 1이 파일별 접근 조건, 실파일 검증 범위와 승인된 외부 저장 경로를 확인한 뒤 원본을 확보합니다. 이후 배포 버전과 SHA-256을 기록하고 경로 일치 여부와 모션 길이를 검증합니다. 데이터 가공과 팀 내 전달은 각각 허용 범위를 확인할 때까지 보류합니다.
+[출처 및 이용 조건](reports/source_review.md)을 확인하고 원본은 각자 WSL2의 저장소 외부에 보관합니다.
+
+## LM01 첫 세션 받기 (WSL2)
+
+취득 승인 후 저장소 루트에서 실행하면 개인 홈의 `~/datasets/robomocap/` 아래에 버전과 세션별로 저장합니다. 합계 9,240,767바이트입니다. 기존 파일은 덮어쓰지 않고 검증합니다.
+
+```bash
+uv run --locked python src/human_motion_analysis/download.py
+```
+
+브라우저에서는 위 세션 링크에서 `meta.json`, `annotations.json`을 받고 `motions` 폴더에서 `skeleton.npz`를 받습니다. 각 파일의 다운로드 화살표를 사용합니다. 저장 시 `motions/` 하위 경로를 유지합니다.
 
 ## 시작하기
 
@@ -39,7 +47,13 @@ uv run --locked ruff check .
 uv run --locked pytest
 ```
 
-위 명령은 저장소의 등록부와 데이터 목록을 검사합니다. 실제 모션과 라벨의 연결 검증은 별도로 진행합니다.
+인터넷 연결이 있으면 다음 명령으로 공개 카탈로그와 세션 파일 목록만 대조할 수 있습니다. 원본 세션을 내려받지 않습니다.
+
+```bash
+uv run --locked python src/human_motion_analysis/catalog.py
+```
+
+기본 pytest 검사는 저장소의 등록부와 데이터 목록을 검사합니다. 실제 모션과 라벨의 연결 검증은 별도로 진행합니다.
 
 [작업 가이드](docs/WORKFLOW.md) · [분석 등록부](configs/registry.toml) · [초기 환경 설정용 프롬프트](docs/START_PROMPT.md)
 
