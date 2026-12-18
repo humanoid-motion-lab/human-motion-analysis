@@ -1,32 +1,13 @@
 [[stages]]
 id = "H01"
-status = "COMPLETE"
+status = "IN_REVIEW"
 after = []
 outputs = ["source_review.md", "data_inventory.csv"]
 
 [[stages]]
-id = "H01-1"
-status = "BLOCKED"
-after = ["H01"]
-outputs = ["validation_report.md"]
-
-[stages.input]
-source_id = "RoboMoCap"
-repository = "BitRobot/robomocap"
-revision = "9f8bd3fef17c236fd6521e47dd7ba909d76bbe9d"
-catalog_sha256 = "2eea749bc06d9d964dd4638665435b63835e2e5b25a1ddbfee183cf5a1f65b20"
-session = "actions/locomanipulation/LM01/session_001"
-files = ["meta.json", "annotations.json", "motions/skeleton.npz"]
-expected_skeleton_sha256 = "8de54ec332b18973bf406b64d822672c9fd4114aed4781a0ba114cc4fcb28cdf"
-
-[stages.input.git_blob_ids]
-"meta.json" = "44d7c9d5014c34941dc80b138204ccc373b91e65"
-"annotations.json" = "38746fd27dd929041713b47d7fbfac98de4100a2"
-
-[[stages]]
 id = "H02"
 status = "NOT_STARTED"
-after = ["H01-1"]
+after = ["H01"]
 outputs = ["label_mapping.csv", "label_review.md"]
 
 [[stages]]
