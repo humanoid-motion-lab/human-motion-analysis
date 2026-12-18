@@ -6,7 +6,7 @@
 
 | 단계 | 상태 | 결과 및 다음 작업 |
 | --- | --- | --- |
-| H01 출처·접근성 조사 | 문서 조사 완료 | [조사 보고서](reports/source_review.md)와 [데이터 목록](reports/data_inventory.csv)을 [PR #2](https://github.com/humanoid-motion-lab/human-motion-analysis/pull/2)로 병합했습니다. |
+| H01 출처·접근성 조사 | 문서 조사 완료 | [조사 보고서](reports/source_review.md)와 [데이터 목록](reports/data_inventory.csv)을 확인하세요. |
 | H01-1 실제 데이터 검증 | **BLOCKED** | [Issue #4](https://github.com/humanoid-motion-lab/human-motion-analysis/issues/4)에서 RoboMoCap LM01 실파일 검증을 추적합니다. 저장 환경은 팀원별 개인 WSL2입니다. |
 | H02 라벨 정규화 | 미착수 | H01-1 검증 이후 별도 Issue에서 원본 라벨을 승인된 공통 행동 ID에 대응합니다. |
 | H03 구간 추출 | 미착수 | H02 이후 별도 Issue에서 원본 시간축 기준으로 구간을 추출하고 매니페스트를 검증합니다. |
@@ -17,7 +17,17 @@
 
 첫 검증 대상은 [session_001](https://huggingface.co/datasets/BitRobot/robomocap/tree/9f8bd3fef17c236fd6521e47dd7ba909d76bbe9d/actions/locomanipulation/LM01/session_001)의 메타데이터, 주석, 전신 관절 파일입니다. [등록부](configs/registry.toml)에 배포 SHA와 파일 목록을 고정했습니다. 아직 실파일이 없어 구간 경계·물체 접촉·배치 성공 여부는 미확인입니다.
 
-100STYLE·HOLD·DASIG는 비교용 후보입니다. [출처 및 이용 조건](reports/source_review.md)을 확인하고 원본은 각자 WSL2의 저장소 외부에 보관합니다.
+[출처 및 이용 조건](reports/source_review.md)을 확인하고 원본은 각자 WSL2의 저장소 외부에 보관합니다.
+
+## LM01 첫 세션 받기 (WSL2)
+
+취득 승인 후 저장소 루트에서 실행하면 개인 홈의 `~/datasets/robomocap/` 아래에 버전과 세션별로 저장합니다. 합계 9,240,767바이트입니다. 기존 파일은 덮어쓰지 않고 검증합니다.
+
+```bash
+uv run --locked python src/human_motion_analysis/download.py
+```
+
+브라우저에서는 위 세션 링크에서 `meta.json`, `annotations.json`을 받고 `motions` 폴더에서 `skeleton.npz`를 받습니다. 각 파일의 다운로드 화살표를 사용합니다. 저장 시 `motions/` 하위 경로를 유지합니다.
 
 ## 시작하기
 

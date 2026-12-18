@@ -17,7 +17,7 @@ def test_inventory():
     path = Path(__file__).resolve().parents[1] / "reports" / "data_inventory.csv"
     with path.open(encoding="utf-8", newline="") as file:
         rows = list(csv.DictReader(file))
-    assert {"AMASS", "BABEL", "GRAB", "100STYLE", "HOLD", "DASIG"} <= {r["source_id"] for r in rows}
+    assert [r["source_id"] for r in rows] == ["RoboMoCap"]
     assert valid(rows)
     for row in rows:
         assert row["unverified"] and row["original_terms"] and row["derivative_terms"]
