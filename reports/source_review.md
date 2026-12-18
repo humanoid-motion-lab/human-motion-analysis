@@ -2,7 +2,31 @@
 
 팀원 1 → 팀원 3 | EVIDENCE_ONLY | 실입력 BLOCKED | [Issue #1](https://github.com/humanoid-motion-lab/human-motion-analysis/issues/1) 검토 초안
 
-## AMASS와 BABEL을 우선 대조
+## 공개 실측 데이터 우선 검토 · H01-1
+
+팀원별 개인 WSL2에 저장하기로 합의했다. 아래 세 자료는 별도 신청 메일 없이 공개된 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 자료다. 배포 시 제공된 저자·출처와 고지, 라이선스 링크 및 변경 내역을 표시한다. 팀 정책에 따라 원본과 개인정보는 Git에 올리지 않는다. 목록의 access는 배포 경로, status는 실파일 검증 상태다. 이번 확인은 공개 메타데이터에 한정한다.
+
+### 이동 기준 — 100STYLE
+
+[Ian Mason의 설명](https://www.ianxmason.com/100style/)과 [Zenodo v1](https://zenodo.org/records/8127870)을 기준으로 한다. Xsens 60 Hz, 28개 뼈, 100개 이동 스타일이다. 최초 대상은 100STYLE.zip의 전진 보행(FW)과 대기(ID) BVH다. 파일명의 동작 코드와 Frame_Cuts.csv의 유효 프레임 범위를 대조한다. 이 범위는 T 자세 등을 제외하기 위한 정보다. 물체 접촉 시점으로 사용하지 않는다.
+
+### 상자 들기·운반 — HOLD
+
+[RAI Institute의 HOLD](https://github.com/rai-opensource/hold/tree/f80b04d384d4ec8922c88deada878c88597a3cf9)에는 Vicon 120 Hz 실측을 후처리한 전신 BVH가 있다. [원래 크기 폴더](https://github.com/rai-opensource/hold/tree/f80b04d384d4ec8922c88deada878c88597a3cf9/data/bvh/100_percent_scale)의 비반전 BVH 276건을 공개 파일 목록에서 확인했다. 전체 동작 수이며 상자 동작 수는 미확인이다.
+
+[공식 미리보기 목록](https://github.com/rai-opensource/hold/blob/f80b04d384d4ec8922c88deada878c88597a3cf9/docs/preview.md)으로 상자 동작 후보를 선별하고 파일명을 대조한다. 반전본, 80% 축소본, G1 변환본은 실측 표본에서 제외한다. 상자 들기와 운반은 설명에 명시돼 있다. 내려놓기 완료, 손의 접촉·해제 시점, 물체 좌표 및 성공 여부는 UNKNOWN으로 유지한다.
+
+### 집기·놓기 보조 자료 — DASIG
+
+[Digo 외, DASIG v2](https://zenodo.org/records/14975431)는 60명이 수행한 집기·놓기 과제의 관성 센서 신호를 제공한다. 정상 수행과 경보에 따른 급격한 동작이 섞여 있다. 경보 시각을 집기·놓기 경계로 간주하지 않는다. 센서 배치, 시간축과 이벤트 주석을 확인하기 전에는 보조 자료로만 사용한다. 신체 치수 자료는 분석에서 제외한다.
+
+### 실파일 검증 기준
+
+- 승인된 표본의 배포 식별자, 파일별 SHA-256, 원본 참조 및 검사 명령을 기록한다. Zenodo 제공 MD5는 전송 오류 확인에 추가 사용한다.
+- BVH별 계층·채널 수, 프레임 수, Frame Time과 실제 행 수를 대조한다. 두 소스의 좌표계·단위와 관절 대응은 별도로 확인한다.
+- 집기·운반·놓기 전 과정을 주장하려면 동일 시행에서 물체 이동과 지지·해제 근거를 확인해야 한다. 서로 다른 데이터셋의 시행을 이어 붙이지 않는다. 근거가 부족하면 확인된 동작만 보고한다.
+
+## 기존 조건부 후보 — AMASS와 BABEL
 
 [AMASS 소개](https://amass.is.tue.mpg.de/)의 15개 모션 컬렉션은 논문 기준이다.
 [변경 이력](https://amass.is.tue.mpg.de/news.html)상 CMU 상호작용, BMLmovi, BMLhandball, MOYO 등은 편입 시점과 표현이 다르다.
@@ -18,7 +42,7 @@ seq_ann만 있으면 전체 시퀀스 설명으로 구분하고 frame_ann의 sta
 팀원 1이 가입·로그인을 보고했고 제공한 화면에서 [AMASS 목록](https://amass.is.tue.mpg.de/download.php)과 BABEL 설명을 확인했다. 목록의 access는 화면 확인 범위, status는 실파일 검증 상태다. 두 사이트 모두 배포 버전과 파일별 추가 동의 조건은 미확인이다.
 
 - AMASS 기본 표는 24개 컬렉션, 500명, 17,916개 모션, 3,772.45분을 표시한다. 별도 2개 컬렉션은 각각 약관과 인용 조건을 확인해야 한다.
-- 첫 연결 후보 AMASS_BMLmovi는 AMASS에 포함된 행이다. 합계에 더하지 않는다. 89명, 1,864개 모션, 174.39분이며 SMPL+H G, SMPL-X G/N이 표시된다. G는 성별 구분, N은 중립 모델이다. 공식 feat_p 예시가 있어 선정했으며 어느 배포본과 일치하는지는 미확인이다.
+- AMASS 연계 후보 AMASS_BMLmovi는 AMASS에 포함된 행이다. 합계에 더하지 않는다. 89명, 1,864개 모션, 174.39분이며 SMPL+H G, SMPL-X G/N이 표시된다. G는 성별 구분, N은 중립 모델이다. 공식 feat_p 예시가 있어 선정했으며 어느 배포본과 일치하는지는 미확인이다.
 - [BABEL 형식](https://babel.is.tue.mpg.de/data.html)상 dense는 train.json, val.json, test.json 약 37.5시간이다. seq_ann은 하나이고 frame_ann은 없을 수 있다. 추가 주석은 extra_train.json과 extra_val.json에 복수형 키 seq_anns와 frame_anns를 사용한다. 학습·검증에 추가 주석을 쓰면 명시한다.
 
 ### BMLmovi 권리 및 인용
@@ -33,7 +57,7 @@ AMASS 처리본은 AMASS 약관도 적용된다. 팀원 1은 내부 구간 추�
 [공식 형식](https://github.com/otaheri/GRAB)의 120 Hz SMPL-X 모션과 물체 자세·계산된 접촉을 동일 시퀀스의 프레임으로 연결할 수 있다. 접촉은 힘 센서 실측이 아니다.
 시퀀스 의도(`motion_intent`)와 행동 시작·종료 라벨은 구분한다. BABEL과 공유 키를 가정하지 않는다. 등록·약관 동의 및 참여자별 제한, 별도 모델 권리를 확인해야 한다.
 
-## 권리 판정
+## AMASS·BABEL·GRAB 권리 판정
 
 [AMASS](https://amass.is.tue.mpg.de/license.html), [BABEL](https://babel.is.tue.mpg.de/license.html), [GRAB](https://grab.is.tue.mpg.de/license.html)의 License Grant와 No Distribution에 따라 개인별 비영리 연구 등 한정 목적만 검토한다.
 원본·일부의 팀 내 재배포 금지. 수정 및 제3자 제공은 사전 서면 허가 확인 전 보류한다. 정규화 라벨·구간·접촉 요약의 독립 배포권도 미확인이다. 결합 시 양쪽 허가가 필요하다.
