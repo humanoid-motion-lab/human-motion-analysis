@@ -1,13 +1,19 @@
 [[stages]]
 id = "H01"
-status = "READY"
+status = "COMPLETE"
 after = []
 outputs = ["source_review.md", "data_inventory.csv"]
 
 [[stages]]
+id = "H01-1"
+status = "BLOCKED"
+after = ["H01"]
+outputs = ["validation_report.md"]
+
+[[stages]]
 id = "H02"
 status = "NOT_STARTED"
-after = ["H01"]
+after = ["H01-1"]
 outputs = ["label_mapping.csv", "label_review.md"]
 
 [[stages]]
