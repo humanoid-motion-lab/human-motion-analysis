@@ -6,6 +6,17 @@ dependencies = []
 
 [dependency-groups]
 dev = ["pytest>=9,<10", "ruff>=0.16,<1"]
+rl = [
+    "gymnasium==1.2.2",
+    "matplotlib==3.10.7",
+    "mujoco==3.3.7",
+    "numpy==2.2.6",
+    "pandas==2.3.3",
+    "pyarrow==21.0.0",
+    "stable-baselines3==2.7.1",
+    "tensorboard==2.20.0",
+    "torch==2.7.1+cpu",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -20,3 +31,11 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.uv]
 environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
