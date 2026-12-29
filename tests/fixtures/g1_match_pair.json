@@ -1,0 +1,31 @@
+{
+  "schema_version": "deck12-v1",
+  "provenance": "SYNTHETIC_FIXTURE",
+  "pair_id": "SYNTHETIC_FIXTURE_REACH_01",
+  "human": {
+    "clip_id": "SYNTHETIC_FIXTURE_HUMAN",
+    "start_frame": 12,
+    "end_frame_exclusive": 72,
+    "fps": 60
+  },
+  "g1": {
+    "dataset_id": "unitreerobotics/G1_Dex1_PlugCharger",
+    "episode_id": "episode_000953",
+    "segment_id": "S07",
+    "source_revision": "232f5edb69dbfd3139277bdd228c22a1fc557ff5",
+    "start_frame": 143,
+    "end_frame_exclusive": 199,
+    "fps": 30
+  },
+  "motion_unit": "reach",
+  "similarity": {
+    "score": 0.94,
+    "metric": "cosine_similarity",
+    "alignment_method": "DTW"
+  },
+  "excluded_segments": [
+    {"side": "human", "start_frame": 72, "end_frame_exclusive": 83, "reason": "예시 제외"},
+    {"side": "g1", "start_frame": 199, "end_frame_exclusive": 204, "reason": "예시 제외"}
+  ],
+  "purpose_note": "SYNTHETIC_FIXTURE. 실제 G1 자료를 가리키는 인터페이스 테스트용 사람–G1 쌍이며 실제 매칭 점수가 아닙니다."
+}
